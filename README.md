@@ -253,6 +253,42 @@ Canonical Commands (Byte_Level_PINN_LM16_Triton_vscode_start.py)
 
     .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Consider a damped quantum harmonic oscillator with " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
 
+    1. Best Overall Settings (Our 1.069 val_bpb Recipe on 800 MB 10-Domain)
+
+Exact copy-paste command (works identically in cmd.exe and PowerShell):
+Bat
+
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan --steps 188000 --save-path best_10dom_188k.pt
+
+What that uses (and why):
+
+    Architecture (30.66M params): --d-model 512 --layers 9 --n-scales 4 --attn-every 3 --attn-heads 8 (2:1 hybrid: 6 adaptive resonant blocks + 3 RoPE attention blocks — default in script)
+
+    Adaptive Physics + Triton Speed: --compile-scan --log-gamma-scale 3.0 (3.5× faster Radix-2 Triton scan, auto-loads vcvars64.bat & TRITON_DEFAULT_FP_FUSION=1; 3.0 prevents word-boundary clipping — log-gamma-scale 3.0 is already default)
+
+    PINN Head: --pinn-modes 8 (plus default weights 0.05 / 0.01 / 0.005 — already default)
+
+    Context & Batch: --seq-len 1024 --batch-size 16 (16,384 bytes/step, matches Scale 3's ~500–730 byte memory — already default)
+
+    Schedule & Regularization: --lr 8.0e-4 --weight-decay 0.05 --dropout 0.10 --steps 188000 (one unbroken 4-epoch cosine schedule beat staged restarts by -0.024 bpb, with only ~0.06 train/val gap — lr, wd, dropout are already default; default --steps is 94000 = 2 epochs / ~7.4h, 188000 = 4 epochs / ~14.5h)
+
+    Data & Logging: --data data_10domain_800m.txt --keep-raw-whitespace --log-every 200 --seed 43 (preserves Python indentation, triple-newline doc breaks, and saves RAM)
+
+    Sampling: --temperature 0.75 --ngram-penalty 1.5 --prompt "Abstract: In this paper, we propose " (already default)
+
+2. Three Handy Variations
+
+    Shorter 2-Epoch 10-Domain Run (~7.4 hrs, uses script default --steps 94000 & --save-path model_default.pt):
+    Bat
+
+    .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan
+
+    Fast LTI Mode (No Triton / vcvars64 needed, ~17% faster at ~67k tok/s):
+    Swap --compile-scan for --no-adaptive (best on single-domain data_simplestories_120m.txt, where 24k steps hit 0.756 val_bpb).
+
+    Deeper Capacity Experiment (39.6M params):
+    Add --layers 12 --lr 6.0e-4 (drop LR from 8e-4 to 6e-4 for 12-layer stability).
+
 Started training run using .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan --steps 188000 --save-path best_10dom_188k.pt
 
 build data set using build_10domain.py
