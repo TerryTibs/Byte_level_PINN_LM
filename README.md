@@ -253,24 +253,291 @@ Canonical Commands (Byte_Level_PINN_LM16_Triton_vscode_start.py)
 
     .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Consider a damped quantum harmonic oscillator with " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
 
+echo === [1/10] SimpleStories (Fiction) ===
+=== [1/10] SimpleStories (Fiction) ===
 
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Once upon a time, there was a curious fox who " --temperature 0.78 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
 
-=== Run started 2026-12-18 14:38:11 | log_file=run_10dom_fresh_188000.txt | argv=--data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan --log-every 200 --seed 43 --prompt Abstract: In this paper, we propose  --temperature 0.75 --ngram-penalty 1.5 --save-path best_10dom_fresh_188000.pt --log-file run_10dom_fresh_188000.txt ===
-Device: cuda | amp: bf16 | data: data_10domain_800m.txt (cuda:0) | scales: 4 | conv_mode: auto | adaptive: True (every=1, lg_scale=3.0) | short_conv: True | feedback: True (modes=8) | attn_every: 3 (h=8) | dropout: 0.1 | seq_len: 1024 | batch: 16 | Corpus bytes: 838926278 (train 755033634, val 83892626) | Params: 30,656,514 (decay 30,577,024, no_decay 79,490)
-step    1/94000 | lr 8.51e-08 | loss 5.5195 | ce 5.4861 | pde 0.29181 | thermo 0.11990 | quant 0.02871 | osc 0.0881 | val_bpb 7.927* | zeta 0.288 w0 1.023 | coeffs [-0. -0. -0. -0.  0.  0. -0. -0.] | 5,107 tok/s | 3.2s (eta 301563s)
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6316.3 ms (79 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=411): p_under=[0.583, 0.533, 0.353, 0.227] | delta_log_gamma=[+1.056, +0.941, +1.225, +1.552]
+  whitespace   (n=116): p_under=[0.353, 0.376, 0.237, 0.178] | delta_log_gamma=[+2.386, +2.460, +2.391, +2.538]
+  punctuation  (n= 19): p_under=[0.147, 0.205, 0.090, 0.176] | delta_log_gamma=[+2.870, +2.887, +2.928, +2.923]
 
-=== Run started 2026-12-18 14:38:56 | log_file=run_10dom_fresh_188000.txt | argv=--data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan --log-every 200 --seed 43 --prompt Abstract: In this paper, we propose  --temperature 0.75 --ngram-penalty 1.5 --save-path best_10dom_fresh_188000.pt --log-file run_10dom_fresh_188000.txt ===
-Device: cuda | amp: bf16 | data: data_10domain_800m.txt (cuda:0) | scales: 4 | conv_mode: auto | adaptive: True (every=1, lg_scale=3.0) | short_conv: True | feedback: True (modes=8) | attn_every: 3 (h=8) | dropout: 0.1 | seq_len: 1024 | batch: 16 | Corpus bytes: 838926278 (train 755033634, val 83892626) | Params: 30,656,514 (decay 30,577,024, no_decay 79,490)
-step    1/188000 | lr 4.26e-08 | loss 5.5195 | ce 5.4861 | pde 0.29181 | thermo 0.11990 | quant 0.02871 | osc 0.0881 | val_bpb 7.928* | zeta 0.288 w0 1.023 | coeffs [-0. -0. -0. -0.  0.  0. -0. -0.] | 5,115 tok/s | 3.2s (eta 602142s)
-step  200/188000 | lr 8.51e-06 | loss 3.0233 | ce 3.0100 | pde 0.05357 | thermo 0.07171 | quant 0.01869 | osc 0.0879 | val_bpb 4.309* | zeta 0.288 w0 1.024 | coeffs [-0. -0. -0. -0.  0. -0. -0. -0.] | 55,626 tok/s | 58.9s (eta 55314s)
-step  400/188000 | lr 1.70e-05 | loss 2.4957 | ce 2.4868 | pde 0.03652 | thermo 0.05471 | quant 0.01425 | osc 0.0872 | val_bpb 3.544* | zeta 0.288 w0 1.024 | coeffs [-0.001  0.    -0.     0.     0.     0.    -0.     0.   ] | 57,259 tok/s | 114.5s (eta 53680s)
-step  600/188000 | lr 2.55e-05 | loss 2.4396 | ce 2.4317 | pde 0.03587 | thermo 0.04199 | quant 0.01538 | osc 0.0863 | val_bpb 3.207* | zeta 0.289 w0 1.024 | coeffs [-0.002  0.    -0.    -0.    -0.     0.    -0.001  0.   ] | 57,772 tok/s | 170.2s (eta 53146s)
-step  800/188000 | lr 3.40e-05 | loss 2.1660 | ce 2.1590 | pde 0.02951 | thermo 0.02960 | quant 0.01515 | osc 0.0852 | val_bpb 2.957* | zeta 0.290 w0 1.025 | coeffs [-0.002 -0.     0.     0.     0.    -0.    -0.001  0.   ] | 58,057 tok/s | 225.8s (eta 52829s)
-step 1000/188000 | lr 4.26e-05 | loss 1.9559 | ce 1.9495 | pde 0.02365 | thermo 0.01986 | quant 0.01523 | osc 0.0840 | val_bpb 2.761* | zeta 0.292 w0 1.027 | coeffs [-0.001  0.     0.    -0.    -0.    -0.    -0.001  0.   ] | 58,231 tok/s | 281.4s (eta 52615s)
-step 1200/188000 | lr 5.11e-05 | loss 1.7906 | ce 1.7847 | pde 0.01703 | thermo 0.01307 | quant 0.01487 | osc 0.0825 | val_bpb 2.596* | zeta 0.294 w0 1.029 | coeffs [ 0.001  0.    -0.     0.    -0.    -0.    -0.001  0.   ] | 58,344 tok/s | 337.0s (eta 52456s)
-step 1400/188000 | lr 5.96e-05 | loss 1.8154 | ce 1.8097 | pde 0.01305 | thermo 0.01484 | quant 0.01515 | osc 0.0809 | val_bpb 2.481* | zeta 0.296 w0 1.031 | coeffs [ 0.003 -0.     0.     0.     0.    -0.001 -0.001  0.   ] | 58,416 tok/s | 392.7s (eta 52336s)
-step 1600/188000 | lr 6.81e-05 | loss 1.6790 | ce 1.6736 | pde 0.00875 | thermo 0.01516 | quant 0.01609 | osc 0.0789 | val_bpb 2.374* | zeta 0.299 w0 1.034 | coeffs [ 0.006 -0.     0.     0.    -0.    -0.002 -0.    -0.   ] | 58,453 tok/s | 448.5s (eta 52247s)
-step 1800/188000 | lr 7.66e-05 | loss 1.6142 | ce 1.6092 | pde 0.00569 | thermo 0.01037 | quant 0.01531 | osc 0.0768 | val_bpb 2.278* | zeta 0.302 w0 1.037 | coeffs [ 0.009  0.     0.     0.    -0.    -0.004 -0.     0.   ] | 58,499 tok/s | 504.1s (eta 52150s)
+--- Generated Output (decoded UTF-8, errors replaced) ---
+Once upon a time, there was a curious fox who lived nearby. He asked the fox, "Why did you not live in the woods?" The fox nodded, and the fox told him he had to act fast. The fox told the fox he wanted to see the fox with a heart of the fox.
+
+The fox smiled and said, "You are weary of all things. But if you listen, you must act fast." The fox was excited. He worked hard every day. He taught the fox how to work hard and see the sounds of the wind. The fox shared his own story of friendship and hope. The fox became known for his wisdom and k
+
+echo === [2/10] Wikipedia EN (Encyclopedia Article) ===
+=== [2/10] Wikipedia EN (Encyclopedia Article) ===
+
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Acoustic resonance\n\nAcoustic resonance is a phenomenon in which " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6335.7 ms (79 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=458): p_under=[0.606, 0.498, 0.327, 0.170] | delta_log_gamma=[+0.493, +0.412, +0.650, +1.263]
+  whitespace   (n= 85): p_under=[0.377, 0.389, 0.209, 0.113] | delta_log_gamma=[+2.493, +2.449, +2.413, +2.454]
+  punctuation  (n= 21): p_under=[0.322, 0.351, 0.189, 0.143] | delta_log_gamma=[+2.318, +2.153, +2.157, +2.206]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+Acoustic resonance
+
+Acoustic resonance is a phenomenon in which electromagnetic waves combined with magnetic waves, excited by the formation of a nonlinear magnetic field, provide a promising approach to mitigate this stress. The state of an acoustic resonator is continuously modulated by a specific angle, $\theta$, defined as the spectral bandwidth of the resonant mode \[25, 26, 27\]. The total current is subject to an electromagnetization index that is expressed as the normalized oscillator current density and spectral density \[28, 29\]. This index is ref
+
+echo === [3/10] FineWeb-Edu (Educational Web Prose) ===
+=== [3/10] FineWeb-Edu (Educational Web Prose) ===
+
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Understanding how damped oscillators behave is essential for engineers because " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6416.0 ms (78 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=483): p_under=[0.614, 0.492, 0.328, 0.170] | delta_log_gamma=[+0.421, +0.375, +0.611, +1.229]
+  whitespace   (n= 87): p_under=[0.374, 0.370, 0.200, 0.123] | delta_log_gamma=[+2.533, +2.528, +2.527, +2.588]
+  punctuation  (n=  9): p_under=[0.323, 0.379, 0.178, 0.141] | delta_log_gamma=[+2.324, +2.616, +2.641, +2.515]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+Understanding how damped oscillators behave is essential for engineers because they help in modeling the statistical properties of their oscillators.
+
+## 2 Statistical methods of the Damping Problem
+
+In this section, we describe the statistical approaches used to determine the statistics of the samples with different signal parameters, and the results of the study in Section 2.1. We use the previous statistical analysis and machine learning models to determine if the statistic is statistically significant. The main statistics are specifically described in Section 2.2 and a
+
+echo === [4/10] Cosmopedia (Textbook Lesson) ===
+=== [4/10] Cosmopedia (Textbook Lesson) ===
+
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "## Chapter 3: Energy Dissipation and Damping\n\nIn this section, we will examine how " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6559.8 ms (76 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=480): p_under=[0.615, 0.512, 0.335, 0.175] | delta_log_gamma=[+0.592, +0.452, +0.650, +1.243]
+  whitespace   (n= 90): p_under=[0.352, 0.371, 0.205, 0.129] | delta_log_gamma=[+2.501, +2.540, +2.543, +2.558]
+  punctuation  (n= 13): p_under=[0.311, 0.347, 0.192, 0.176] | delta_log_gamma=[+1.998, +2.414, +2.617, +2.449]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+## Chapter 3: Energy Dissipation and Damping
+
+In this section, we will examine how the interactions between physics and matter shape interact with our energy systems. We will discuss key physical considerations surrounding these issues, encouraging researchers to explore problems facing our energy dissipation strategies.
+
+### Chapter 4: Energy Dissipation
+
+Energy dissipative energy is a cornerstone of matter, enabling us to determine whether our energy becomes a very strong matter shape. It is a property that describes whether an electron can energy lose its power and could po
+
+echo === [5/10] CodeParrot-Clean (Python Code) ===
+=== [5/10] CodeParrot-Clean (Python Code) ===
+
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "import math\n\ndef compute_moving_average(values, window_size):\n    " --temperature 0.70 --ngram-penalty 1.5 --max-ws-run 4 --gen-bytes 450 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 450 bytes in 5953.4 ms (76 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=358): p_under=[0.613, 0.514, 0.351, 0.165] | delta_log_gamma=[+0.536, +0.418, +0.732, +1.203]
+  whitespace   (n=115): p_under=[0.325, 0.381, 0.170, 0.150] | delta_log_gamma=[+1.917, +1.780, +2.106, +2.271]
+  punctuation  (n= 43): p_under=[0.387, 0.475, 0.257, 0.151] | delta_log_gamma=[+2.005, +1.858, +2.236, +2.354]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+import math
+
+def compute_moving_average(values, window_size):
+    """Compute the average of all values in a moving average.
+
+    Parameters
+    ----------
+    values : list
+    representing the values of all the values in the moving average
+    values. The result of the computation is the moving average of
+    all the values.
+    """
+    # A value is the average over the list
+    avg_average = math.asarray(values)
+    avg_average_moving_average = math.moving_average_movingaverage(values)
+
+    # Compute the squa
+
+echo === [6/10] arXiv Physics / Quantum Papers (2025-2026) ===
+=== [6/10] arXiv Physics / Quantum Papers (2025-2026) ===
+
+python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Coupled Quantum Resonators in Strong Damping Regimes\n\nAbstract: We study the non-equilibrium dynamics of " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6444.4 ms (78 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=502): p_under=[0.600, 0.489, 0.329, 0.166] | delta_log_gamma=[+0.548, +0.289, +0.592, +1.173]
+  whitespace   (n= 86): p_under=[0.363, 0.392, 0.220, 0.115] | delta_log_gamma=[+2.539, +2.449, +2.486, +2.525]
+  punctuation  (n= 17): p_under=[0.277, 0.391, 0.241, 0.163] | delta_log_gamma=[+2.593, +2.184, +2.285, +2.493]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+Coupled Quantum Resonators in Strong Damping Regimes
+
+Abstract: We study the non-equilibrium dynamics of strong damping regimes of strong damping, suggesting that the quantum properties of light are critical for achieving a constant strong temperature and quantum stability. We demonstrate a measurement of the strong temperature, strong temperature,, and strong strong damping. We find that the measured strong temper acting on the temperature gradient (TG) is lower than the strong temporal strong temporal stability (SST) in the strong-temperature-dependent regime (STDR). These results show that a str
+
+echo === [7/10] arXiv Latest ML / AI Papers (2025-2026) ===
+=== [7/10] arXiv Latest ML / AI Papers (2025-2026) ===
+
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Hybrid State-Space Attention Architectures for Byte-Level Modeling\n\nAbstract: Recent advances in sequence modeling " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6534.2 ms (77 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=517): p_under=[0.616, 0.488, 0.328, 0.168] | delta_log_gamma=[+0.408, +0.334, +0.539, +1.204]
+  whitespace   (n= 86): p_under=[0.368, 0.371, 0.210, 0.119] | delta_log_gamma=[+2.548, +2.533, +2.547, +2.582]
+  punctuation  (n= 12): p_under=[0.306, 0.338, 0.179, 0.161] | delta_log_gamma=[+2.596, +2.227, +2.366, +2.513]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+Hybrid State-Space Attention Architectures for Byte-Level Modeling
+
+Abstract: Recent advances in sequence modeling have provided a significant channel for modeling byte-level modeling in sequential data streams. However, the inherent semantic interpretability of sequence data is primarily due to the scarcity of large volumes of corpora and the rich domain-specific information of different sequence lengths. As a result, the model can be difficult to distinguish from the complex multi-stage processes and requires sequential and lateral differentiation. To address this, we propose a novel diffusion model that s
+
+echo === [8/10] arXiv ML / Statistical Learning Theory ===
+=== [8/10] arXiv ML / Statistical Learning Theory ===
+
+\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Non-Asymptotic Convergence of Cosine-Decayed AdamW\n\nAbstract: We establish generalization bounds for " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6396.7 ms (78 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=506): p_under=[0.616, 0.499, 0.326, 0.166] | delta_log_gamma=[+0.486, +0.398, +0.570, +1.221]
+  whitespace   (n= 82): p_under=[0.354, 0.368, 0.195, 0.110] | delta_log_gamma=[+2.584, +2.542, +2.516, +2.574]
+  punctuation  (n= 13): p_under=[0.298, 0.404, 0.199, 0.184] | delta_log_gamma=[+2.344, +1.929, +2.025, +2.277]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+Non-Asymptotic Convergence of Cosine-Decayed AdamW
+
+Abstract: We establish generalization bounds for cosine-decayed adamw in a compact but complex environment, in which a more general formulation of adam operators with a single cosine-decayed function is used. This formulation is particularly relevant for convergence problems where the terms are distinct, and can be expressed as a discrete adam with a single, ordinary adam with multiple cosine-decaying functions. By employing a compact formulation, the adamw formulation provides a principled framework for estimating the generalized cosine-decay
+
+System>
+System>echo === [9/10] FineMath-4plus (Step-by-Step Math) ===
+=== [9/10] FineMath-4plus (Step-by-Step Math) ===
+
+.\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "To solve the differential equation y'' + 4y' + 4y = 0, we first find the characteristic equation: " --temperature 0.70 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6629.9 ms (75 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=379): p_under=[0.587, 0.502, 0.326, 0.190] | delta_log_gamma=[+0.923, +0.839, +1.269, +1.580]
+  whitespace   (n=135): p_under=[0.417, 0.394, 0.235, 0.154] | delta_log_gamma=[+2.425, +2.404, +2.491, +2.543]
+  punctuation  (n= 84): p_under=[0.450, 0.483, 0.273, 0.170] | delta_log_gamma=[+2.092, +1.974, +2.139, +2.230]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+To solve the differential equation y'' + 4y' + 4y = 0, we first find the characteristic equation: x = (1/3)x + 4y = 0. We get: (1/3)x + 4y = (1/3)x + 2y = 0. This gives us x = (1/3)x = 1/3 = 1/3. Substituting the values for x, we get: x = (1/3)(1/3)x = 1/3. Since the values of x and y are real, we have x = (1/3)y = 1/3. This means that the value of y is 0, and the solution is x = (1/3)y + 4y = 0.
+
+The value of x is 1, and the solution corresponds to the characteristic value of y. Therefore, we can substitute x = 1/3 into the equation: (1/3)x + (1/3)x = 1. This gives us: x = 1/3 = 1. The valu
+
+echo === [10/10] SmolTalk (Assistant Q&A) ===
+=== [10/10] SmolTalk (Assistant Q
+'A)' is not recognized as an internal or external command,
+operable program or batch file.
+
+python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "User: What is the difference between an underdamped and an overdamped oscillator?\n\nAssistant: " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
+Loaded checkpoint: best_10dom_fresh_188000.pt | step=186800 | val_bpb=1.069 | adaptive=True | short_conv=True | feedback=True
+
+=== Training & Physics Summary ===
+Generation: 500 bytes in 6800.4 ms (74 bytes/s)
+Dynamics modes (8): zeta [0.9965..0.9965] | omega0 [0.7092..0.7092]
+Governing ODE: d^2u/dt^2 + 2*(0.9965)*(0.7092)*du/dt + (0.7092)^2*u (all pruned < 1e-3) + 0.15*tanh(neural_res) = forcing
+Operator coeffs: u^3=+0.0000, u^2*du/dt=-0.0000, u*du/dt=-0.0000, |u|*du/dt=-0.0000, (du/dt)^3=+0.0000, sin(u)-u=+0.0000, u^2=+0.0000, |du/dt|*u=-0.0000
+Architecture mix: 6 resonant blocks (6 adaptive, log_gamma_scale=3.0) + 3 causal attention blocks | feedback=True | pinn_modes=8
+Scale 0 spectrum: gamma [0.0324..4.8335] | half-life [0.1..21.4] bytes | |omega| [0.000..2.979] rad/byte
+Scale 1 spectrum: gamma [0.0028..4.0338] | half-life [0.2..248.5] bytes | |omega| [0.000..2.874] rad/byte
+Scale 2 spectrum: gamma [0.0017..2.5031] | half-life [0.3..414.8] bytes | |omega| [0.000..2.180] rad/byte
+Scale 3 spectrum: gamma [0.0009..2.2643] | half-life [0.3..733.0] bytes | |omega| [0.000..3.054] rad/byte
+Adaptive physics regime by token type (mean across layers):
+  alphanumeric (n=495): p_under=[0.619, 0.513, 0.327, 0.165] | delta_log_gamma=[+0.425, +0.348, +0.588, +1.171]
+  whitespace   (n= 86): p_under=[0.366, 0.342, 0.195, 0.127] | delta_log_gamma=[+2.517, +2.529, +2.516, +2.534]
+  punctuation  (n= 13): p_under=[0.256, 0.305, 0.175, 0.177] | delta_log_gamma=[+2.676, +2.694, +2.645, +2.624]
+
+--- Generated Output (decoded UTF-8, errors replaced) ---
+User: What is the difference between an underdamped and an overdamped oscillator?
+
+Assistant: The difference in underdamped oscillations depends on the research question, individual preferences, and the assumptions that are suitable for analysis.
+
+The difference, on the other hand, depends on the variable subject to different forms of overdamping. For example, an overdamping occurs when the external subject is overdamped, while an overdamped preference may be increasing when the oscillator is overdamped. In other words, a difference between an overdamping and overdamping may be increasin
+
 
 === Run started 2026-12-18 14:48:48 | log_file=run_10dom_fresh_188000.txt | argv=--data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan --log-every 200 --seed 43 --prompt Abstract: In this paper, we propose  --temperature 0.75 --ngram-penalty 1.5 --save-path best_10dom_fresh_188000.pt --log-file run_10dom_fresh_188000.txt ===
 Device: cuda | amp: bf16 | data: data_10domain_800m.txt (cuda:0) | scales: 4 | conv_mode: auto | adaptive: True (every=1, lg_scale=3.0) | short_conv: True | feedback: True (modes=8) | attn_every: 3 (h=8) | dropout: 0.1 | seq_len: 1024 | batch: 16 | Corpus bytes: 838926278 (train 755033634, val 83892626) | Params: 30,656,514 (decay 30,577,024, no_decay 79,490)
