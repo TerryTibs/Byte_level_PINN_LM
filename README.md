@@ -253,6 +253,10 @@ Canonical Commands (Byte_Level_PINN_LM16_Triton_vscode_start.py)
 
     .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --sample-only --save-path best_10dom_fresh_188000.pt --prompt "Consider a damped quantum harmonic oscillator with " --temperature 0.75 --ngram-penalty 1.5 --gen-bytes 500 --log-file=
 
+Started training run using .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan --steps 188000 --save-path best_10dom_188k.pt
+
+build data set using build_10domain.py
+
 echo === [1/10] SimpleStories (Fiction) ===
 === [1/10] SimpleStories (Fiction) ===
 
