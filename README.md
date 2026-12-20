@@ -1,4 +1,4 @@
-Byte_Level_PINN_LM16_Triton_vscode_start
+Byte_Level_PINN_LM
 
 RawResonantPINNLM — Technical & Experimental Project Report
 1. Executive Summary
