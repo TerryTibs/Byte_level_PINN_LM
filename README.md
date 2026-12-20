@@ -291,6 +291,10 @@ What that uses (and why):
 
 Started training run using .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM16_Triton_vscode_start.py --data data_10domain_800m.txt --keep-raw-whitespace --skip-tests --compile-scan --steps 188000 --save-path best_10dom_188k.pt
 
+Testing Byte_Level_PINN_LM18_Triton_vscode_start now with settings .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM18_Triton_vscode_start.py --data data_10domain_2g.txt --d-model 640 --layers 12 --batch-size 12 --lr 6e-4 --log-gamma-scale 4.0 --steps 614414 --log-every 1000 --prompt "<|DOMAIN:PHYSICS|>\nAbstract: In this paper, we propose " --save-path model_63m_10dom_2g_4ep.pt --log-file model_63m_10dom_2g_4ep.txt
+
+Use build_10domain2GB for 2GB data file
+
 build data set using build_10domain.py
 
 echo === [1/10] SimpleStories (Fiction) ===
