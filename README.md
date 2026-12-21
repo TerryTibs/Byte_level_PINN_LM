@@ -1,4 +1,5 @@
 Byte_Level_PINN_LM
+shared regime-switching multi-scale controller + active closed-loop physics head on raw bytes
 
 RawResonantPINNLM — Technical & Experimental Project Report
 1. Executive Summary
