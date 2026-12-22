@@ -1,6 +1,8 @@
 Byte_Level_PINN_LM
 shared regime-switching multi-scale controller + active closed-loop physics head on raw bytes
 
+We present a raw-byte hybrid LM combining a low-rank, regime-switching multi-scale damped-oscillator mixer, periodic RoPE attention, and a closed-loop, strictly-forced symplectic nonlinear oscillator head—outperforming a RoPE Transformer by 0.038 bpb (~0.030 bpb from the adaptive oscillators alone without per-block short conv), spontaneously learning ~150× boundary-resetting damping dynamics without auxiliary physics losses, and solving PINN-head collapse with exact Duffing system-ID verification.
+
 RawResonantPINNLM — Technical & Experimental Project Report
 1. Executive Summary
 
