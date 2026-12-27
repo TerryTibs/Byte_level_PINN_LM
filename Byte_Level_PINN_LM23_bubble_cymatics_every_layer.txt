@@ -1,0 +1,9 @@
+
+=== Run started 2026-12-26 13:46:41 | log_file=C:\Users\Justi\OneDrive\Desktop\Drone Control System\Byte_Level_PINN_LM23_bubble_cymatics_every_layer.txt | argv=--test-conv --test-pinn --test-causality --test-recurrent --u1-block-coupling ===
+PASS: PINN Duffing system ID on cuda | zeta 0.2500 (true 0.25) | omega0 2.0000 (true 2.0) | c_u3 +0.3000 (true +0.30, max_other=0.0000) | pde 1.197e+00 -> 2.995e-10
+
+=== Run started 2026-12-26 13:51:40 | log_file=C:\Users\Justi\OneDrive\Desktop\Drone Control System\Byte_Level_PINN_LM23_bubble_cymatics_every_layer.txt | argv=--test-conv --test-pinn --test-causality --test-recurrent --u1-block-coupling --d-model 96 --layers 2 --n-scales 3 --attn-heads 4 ===
+PASS: PINN Duffing system ID on cuda | zeta 0.2500 (true 0.25) | omega0 2.0000 (true 2.0) | c_u3 +0.3000 (true +0.30, max_other=0.0000) | pde 1.197e+00 -> 2.995e-10
+PASS: 60 conv/FFT/associative-scan checks on cuda | max_abs_diff=2.12e-05
+PASS: 16 causality checks on cuda | max_prefix_diff=0.00e+00
+PASS: 12 recurrent & batch-independence checks (T=320) on cuda | max_abs_diff=2.09e-06
