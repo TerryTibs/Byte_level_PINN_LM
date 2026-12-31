@@ -1,6 +1,10 @@
 Byte_Level_PINN_LM
 shared regime-switching multi-scale controller + active closed-loop physics head on raw bytes
 
+Byte_Level_PINN_LM25_wave_to_pinn
+
+.\Byte_Level_PINN_LM25_wave_to_pinn.py --data data_10domain_2g.txt --cpu-data --norm-wave-tap --modern-blocks --multiscale-stem --controller-bottleneck --delta-feedback --free-dynamics-bounds --ortho-ops --coeff-sparsity 0.002 --d-model 672 --layers 12 --n-scales 4 --attn-every 3 --attn-heads 8 --batch-size 8 --seq-len 1024 --lr 5e-4 --weight-decay 0.05 --dropout 0.10 --grad-clip 1.0 --pinn-modes 8 --n-operators 8 --pinn-weight 0.05 --thermo-weight 0.01 --quantum-weight 0.02 --log-gamma-scale 4.0 --adaptive-every 1 --steps 230405 --eval-windows 128 --log-every 1000 --prompt "<|DOMAIN:PHYSICS|>\nAbstract: In this paper, we propose " --gen-bytes 640 --save-path model_63m_lm25_d672_1ep.pt --log-file model_63m_lm25_d672_1ep.txt
+
 Byte_Level_PINN_LM24_wave_to_pinn_revised
 
 .\.venv\Scripts\python.exe .\Byte_Level_PINN_LM24_wave_to_pinn_revised.py --data data_10domain_2g.txt --cpu-data --norm-wave-tap --d-model 640 --layers 12 --n-scales 4 --attn-every 3 --attn-heads 8 --batch-size 8 --seq-len 1024 --lr 5e-4 --weight-decay 0.05 --dropout 0.10 --grad-clip 1.0 --pinn-modes 8 --n-operators 8 --pinn-weight 0.05 --thermo-weight 0.01 --quantum-weight 0.02 --log-gamma-scale 4.0 --adaptive-every 1 --steps 230405 --log-every 1000 --prompt "<|DOMAIN:PHYSICS|>\nAbstract: In this paper, we propose " --gen-bytes 640 --save-path model_63m_lm24_norm_1ep.pt --log-file model_63m_lm24_norm_1ep.txt
